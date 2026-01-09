@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Button, TextInput } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Button,
+  TextInput,
+  ScrollView,
+} from 'react-native';
 
 export default function App() {
   const [enteredGoalText, setEnteredGoalText] = useState('');
@@ -14,28 +21,32 @@ export default function App() {
       ...currentCourseGoals,
       enteredGoalText,
     ]);
-    console.log(courseGoals);
   }
   return (
     <View style={styles.appContainer}>
       <View style={styles.inputContainer}>
         <TextInput
           style={styles.textInput}
-          placeholder="당신의 목표!"
+          placeholder="당신의 목표!!"
           onChangeText={golaInputHandler}
         />
         <Button title="목표 추가!" onPress={addGoalHandler}></Button>
       </View>
       <View style={styles.goalsContainer}>
-        {courseGoals.map((goal) => (
-          <Text key={goal}>{goal}</Text>
-        ))}
+        <ScrollView alwaysBounceHorizontal={false}>
+          {courseGoals.map((goal) => (
+            <View style={styles.goalItem}>
+              <Text style={styles.goalText}>{goal}</Text>
+            </View>
+          ))}
+        </ScrollView>
       </View>
     </View>
   );
 }
 const styles = StyleSheet.create({
   appContainer: {
+    backgroundColor: 'white',
     flex: 1,
     paddingTop: 50,
     paddingHorizontal: 16,
@@ -58,5 +69,14 @@ const styles = StyleSheet.create({
   },
   goalsContainer: {
     flex: 5,
+  },
+  goalItem: {
+    margin: 8,
+    padding: 8,
+    borderRadius: 6,
+    backgroundColor: 'purple',
+  },
+  goalText: {
+    color: 'white',
   },
 });
