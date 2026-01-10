@@ -13,6 +13,10 @@ export default function App() {
       { text: enteredGoalText, key: Math.random().toString() },
     ]);
   }
+
+  function deleteGoalHandler() {
+    console.log('DELETE');
+  }
   return (
     <View style={styles.appContainer}>
       <GoalIput onAddGoal={addGoalHandler} />
@@ -20,7 +24,12 @@ export default function App() {
         <FlatList
           data={courseGoals}
           renderItem={(itemItem) => {
-            return <GoalItem text={itemItem.item.text} />;
+            return (
+              <GoalItem
+                text={itemItem.item.text}
+                onDeleteItem={deleteGoalHandler}
+              />
+            );
           }}
         />
       </View>
