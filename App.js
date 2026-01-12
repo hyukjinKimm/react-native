@@ -6,16 +6,17 @@ import GoalItem from './components/GoalItem.js';
 import GoalIput from './components/GoalInput.js';
 export default function App() {
   const [courseGoals, setCourseGoals] = useState([]);
-
   function addGoalHandler(enteredGoalText) {
     setCourseGoals((currentCourseGoals) => [
       ...currentCourseGoals,
-      { text: enteredGoalText, key: Math.random().toString() },
+      { text: enteredGoalText, id: Math.random().toString() },
     ]);
   }
 
-  function deleteGoalHandler() {
-    console.log('DELETE');
+  function deleteGoalHandler(id) {
+    setCourseGoals((currentCourseGoals) => {
+      return currentCourseGoals.filter((goal) => goal.id !== id);
+    });
   }
   return (
     <View style={styles.appContainer}>
@@ -27,6 +28,7 @@ export default function App() {
             return (
               <GoalItem
                 text={itemItem.item.text}
+                id={itemItem.item.id}
                 onDeleteItem={deleteGoalHandler}
               />
             );
