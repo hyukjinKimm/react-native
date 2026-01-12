@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View, Text, TextInput, Button } from 'react-native';
+import { StyleSheet, View, Text, TextInput, Button, Modal } from 'react-native';
 
 function GoalIput(props) {
   const [enteredGoalText, setEnteredGoalText] = useState('');
@@ -12,15 +12,17 @@ function GoalIput(props) {
     setEnteredGoalText('');
   }
   return (
-    <View style={styles.inputContainer}>
-      <TextInput
-        style={styles.textInput}
-        placeholder="당신의 목표!!"
-        onChangeText={golaInputHandler}
-        value={enteredGoalText}
-      />
-      <Button title="목표 추가!" onPress={addGoalHandler}></Button>
-    </View>
+    <Modal visible={props.visible} animationType="slide">
+      <View style={styles.inputContainer}>
+        <TextInput
+          style={styles.textInput}
+          placeholder="당신의 목표!!"
+          onChangeText={golaInputHandler}
+          value={enteredGoalText}
+        />
+        <Button title="목표 추가!" onPress={addGoalHandler}></Button>
+      </View>
+    </Modal>
   );
 }
 

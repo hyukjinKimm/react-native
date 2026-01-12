@@ -1,11 +1,16 @@
 import { useState } from 'react';
 
-import { StyleSheet, View, FlatList } from 'react-native';
+import { StyleSheet, View, FlatList, Button } from 'react-native';
 
 import GoalItem from './components/GoalItem.js';
 import GoalIput from './components/GoalInput.js';
 export default function App() {
+  const [modalIsVisible, setModalIsVisible] = useState(false);
   const [courseGoals, setCourseGoals] = useState([]);
+
+  function startAddGoalHandler() {
+    setModalIsVisible(!modalIsVisible);
+  }
   function addGoalHandler(enteredGoalText) {
     setCourseGoals((currentCourseGoals) => [
       ...currentCourseGoals,
@@ -20,7 +25,12 @@ export default function App() {
   }
   return (
     <View style={styles.appContainer}>
-      <GoalIput onAddGoal={addGoalHandler} />
+      <Button
+        title="목표 추가!"
+        color="#5e0acc"
+        onPress={startAddGoalHandler}
+      />
+      <GoalIput visible={modalIsVisible} onAddGoal={addGoalHandler} />
       <View style={styles.goalsContainer}>
         <FlatList
           data={courseGoals}
