@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { StyleSheet, View, Text, TextInput, Button, Modal } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  Text,
+  TextInput,
+  Button,
+  Modal,
+  Image,
+} from 'react-native';
 
 function GoalIput(props) {
   const [enteredGoalText, setEnteredGoalText] = useState('');
@@ -14,6 +22,10 @@ function GoalIput(props) {
   return (
     <Modal visible={props.visible} animationType="slide">
       <View style={styles.inputContainer}>
+        {/* <Image
+          style={styles.image}
+          source={require('..//assets/images/goal.png')}
+        /> */}
         <TextInput
           style={styles.textInput}
           placeholder="당신의 목표!!"
@@ -22,10 +34,21 @@ function GoalIput(props) {
         />
         <View style={styles.buttonContainer}>
           <View style={styles.button}>
-            <Button title="목표 추가!" onPress={addGoalHandler}></Button>
+            <Button
+              title="목표 추가!"
+              onPress={addGoalHandler}
+              color="#867b94ff"
+            ></Button>
           </View>
           <View style={styles.button}>
-            <Button title="취소" onPress={props.onCancel}></Button>
+            <Button
+              title="취소"
+              onPress={() => {
+                setEnteredGoalText('');
+                props.onCancel();
+              }}
+              color="#f31282"
+            ></Button>
           </View>
         </View>
       </View>
@@ -40,16 +63,22 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 24,
     padding: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#cccccc',
+    backgroundColor: '#311b6b',
+  },
+  image: {
+    width: 100,
+    hegith: 100,
+    margin: 20,
   },
   textInput: {
     borderWidth: 1,
-    borderColor: '#cccccc',
+    borderColor: '#e4d0ff',
+    backgroundColor: '#e4d0ff',
+    color: '#120438',
+    borderRadius: 6,
     width: '100%',
-    padding: 8,
+    padding: 16,
   },
   buttonContainer: {
     marginTop: 16,
